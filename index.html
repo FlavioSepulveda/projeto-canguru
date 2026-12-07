@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Projeto Canguru — 2.1 (Comunidade & Apoio)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Topo com Login Google, Alternador de Tema e Branding -->
+  <header class="blog-header">
+    <div class="blog-header-inner">
+      <div class="blog-brand" onclick="irPara('inicio')">
+        <span class="brand-emoji">🌻</span>
+        <div>
+          <h1>Projeto Canguru<span class="version-badge">2.1</span></h1>
+          <p>Comunidade escolar contra o bullying</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Área de Perfil / Botão Google -->
+        <div id="authArea">
+          <button class="btn-google" onclick="abrirModalGoogle()">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span>Entrar com Google</span>
+          </button>
+        </div>
+
+        <button class="theme-toggle" id="themeToggleBtn" onclick="alternarTema()" title="Alternar Modo Escuro">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modal Simulado de Login Google -->
+  <div id="modalGoogle" class="modal-overlay" onclick="fecharModalGoogle(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Conectar conta Google</h3>
+        <button class="btn-close" onclick="fecharModalGoogle()">✕</button>
+      </div>
+      <p class="modal-desc">Crie seu perfil para interagir no mural com seu nome ou mantenha o modo anônimo quando quiser.</p>
+      
+      <div class="field">
+        <label for="googleNome">Seu Nome de Exibição *</label>
+        <input type="text" id="googleNome" placeholder="Ex.: Maria Clara">
+      </div>
+      <div class="field" style="margin-top: 0.75rem;">
+        <label for="googleEmail">E-mail Google / Institucional *</label>
+        <input type="email" id="googleEmail" placeholder="Ex.: maria.clara@escola.edu.br">
+      </div>
+      <div class="erro" id="erroGoogle">Preencha um nome e um e-mail válido.</div>
+
+      <button class="btn btn-primary btn-block" onclick="confirmarLoginGoogle()">Continuar com Google</button>
+    </div>
+  </div>
+
+  <!-- Navegação em Pílulas -->
+  <nav class="pill-nav-wrapper">
+    <div class="pill-nav" id="nav" aria-label="Seções do blog">
+      <button class="pill-btn ativo" data-secao="inicio">Início</button>
+      <button class="pill-btn" data-secao="mural">Mural de Apoio</button>
+      <button class="pill-btn" data-secao="denunciar">Fazer Denúncia</button>
+      <button class="pill-btn" data-secao="consultar">Consultar Protocolo</button>
+      <button class="pill-btn" data-secao="entenda">Entenda o Bullying</button>
+      <button class="pill-btn" data-secao="apoio">Canais de Apoio</button>
+      <button class="pill-btn" data-secao="privacidade">Privacidade</button>
+    </div>
+  </nav>
+
+  <!-- Feed Principal -->
+  <main class="blog-feed">
+
+    <!-- ==================== INÍCIO ==================== -->
+    <section id="inicio" class="ativa">
+      <article class="zine-card">
+        <div class="zine-meta">
+          <span class="tag tag-sun">🌻 Atualização 2.1</span>
+          <span class="time">Painel Ativo</span>
+        </div>
+        <h2>Um ambiente mais seguro, ágil e acolhedor</h2>
+        <p class="zine-lead">Conecte sua conta Google para criar um perfil no mural de apoio, curta mensagens de outros estudantes e acompanhe denúncias com protocolos salvos localmente.</p>
+        <div class="zine-actions">
+          <button class="btn btn-primary" onclick="irPara('denunciar')">Fazer uma denúncia</button>
+          <button class="btn btn-secondary" onclick="irPara('mural')">Ver mural de apoio</button>
+        </div>
+      </article>
+
+      <article class="zine-card">
+        <div class="zine-meta">
+          <span class="tag tag-mint">💚 Compromisso Institucional</span>
+          <span class="time">SEDUC & Gestão</span>
+        </div>
+        <h3>Atuação direta da equipe pedagógica</h3>
+        <p>Mesmo se você criar um perfil com o Google para o mural, <strong>as denúncias continuam 100% anônimas</strong> e desvinculadas da sua conta.</p>
+      </article>
+
+      <article class="zine-card alert-card">
+        <div class="zine-meta">
+          <span class="tag tag-coral">⚠️ Atenção Prioritária</span>
+          <span class="time">Segurança</span>
+        </div>
+        <h3>Este canal não substitui emergências</h3>
+        <p>Para riscos iminentes à integridade física ou psicológica, acione imediatamente o <strong>190</strong> (Polícia) ou <strong>188</strong> (CVV).</p>
+      </article>
+    </section>
+
+    <!-- ==================== MURAL DE APOIO ==================== -->
+    <section id="mural">
+      <div class="section-title">
+        <h2>Mural de apoio comunitário</h2>
+        <p>Compartilhe palavras de incentivo. Você pode publicar com seu perfil Google ou anonimamente.</p>
+      </div>
+
+      <!-- Composer -->
+      <div class="zine-card composer-box">
+        <div class="composer-header">
+          <h3 id="composerAutorLabel">Publicando como: Anônimo</h3>
+          <label class="switch-anon">
+            <input type="checkbox" id="postarAnonimo" onchange="atualizarLabelAutor()">
+            <span>Modo anônimo</span>
+          </label>
+        </div>
+
+        <textarea id="novaMsg" rows="3" placeholder="Escreva algo positivo para quem precisa ler hoje..." oninput="atualizarContadorMsg()"></textarea>
+        
+        <div class="composer-info-bar">
+          <span id="charCount" class="char-count">0 / 250 caracteres</span>
+          <select id="categoriaMsg" class="select-compact">
+            <option value="tag-sun">🌻 Acolhimento</option>
+            <option value="tag-mint">💚 Força</option>
+            <option value="tag-lavender">⭐ Superação</option>
+          </select>
+        </div>
+        
+        <div class="erro" id="erroMsg">Escreva uma mensagem entre 3 e 250 caracteres.</div>
+        <button class="btn btn-primary btn-block" style="margin-top: 0.85rem;" onclick="adicionarMensagem()">Publicar no Mural</button>
+      </div>
+
+      <!-- Filtros do Mural -->
+      <div class="mural-filters">
+        <button class="filter-btn ativo" onclick="filtrarMural('todas', this)">Recentes</button>
+        <button class="filter-btn" onclick="filtrarMural('populares', this)">Mais curtidas 🔥</button>
+      </div>
+
+      <div id="listaMural" class="mural-list"></div>
+    </section>
+
+    <!-- ==================== FAZER DENÚNCIA ==================== -->
+    <section id="denunciar">
+      <div class="section-title">
+        <h2>Fazer denúncia anônima</h2>
+        <p>Nenhum dado pessoal ou conta Google é vinculada a este formulário.</p>
+      </div>
+
+      <form id="formDenuncia" class="zine-card form-card" novalidate>
+        <div class="field">
+          <label for="tipo">Tipo de bullying *</label>
+          <select id="tipo">
+            <option value="">Selecione...</option>
+            <option>Verbal (apelidos, xingamentos)</option>
+            <option>Físico (agressão, empurrões)</option>
+            <option>Cyberbullying (redes sociais, mensagens)</option>
+            <option>Exclusão social (isolamento)</option>
+            <option>Outro</option>
+          </select>
+          <div class="erro" id="erroTipo">Selecione o tipo de bullying.</div>
+        </div>
+
+        <div class="field">
+          <label for="local">Onde acontece? *</label>
+          <select id="local">
+            <option value="">Selecione...</option>
+            <option>Sala de aula</option>
+            <option>Pátio / recreio</option>
+            <option>Corredor</option>
+            <option>Banheiro</option>
+             <option>Refeitorio</option>    
+            <option>Online / redes sociais</option>
+            <option>Fora da escola</option>
+          </select>
+          <div class="erro" id="erroLocal">Selecione o local.</div>
+        </div>
+
+        <div class="field">
+          <label for="descricao">Descreva o que está acontecendo *</label>
+          <textarea id="descricao" rows="4" placeholder="Descreva os fatos com clareza. Sua identidade está protegida." oninput="atualizarContadorDenuncia()"></textarea>
+          <div class="textarea-footer">
+            <span id="denunciaCharCount" class="char-count">Mínimo de 10 caracteres</span>
+          </div>
+          <div class="erro" id="erroDescricao">Escreva uma descrição válida (mínimo 10 caracteres).</div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="acompanhar" checked>
+          <span>Salvar protocolo automaticamente no navegador</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">Enviar denúncia anônima</button>
+      </form>
+      <div id="resultadoDenuncia"></div>
+    </section>
+
+    <!-- ==================== CONSULTAR PROTOCOLO ==================== -->
+    <section id="consultar">
+      <div class="section-title">
+        <h2>Consultar protocolo</h2>
+        <p>Acompanhe o andamento inserindo seu código ou selecione dos salvos abaixo.</p>
+      </div>
+
+      <div class="zine-card form-card">
+        <div class="field">
+          <label for="codigo">Código de protocolo</label>
+          <div class="input-row">
+            <input type="text" id="codigo" placeholder="Ex.: GIRASSOL-4821">
+            <button class="btn btn-secondary" onclick="consultarProtocolo()">Consultar</button>
+          </div>
+        </div>
+        <div id="resultadoConsulta"></div>
+
+        <div id="historicoProtocolosContainer" style="margin-top: 1.5rem; display:none;">
+          <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted);">📋 Seus protocolos salvos neste dispositivo:</h4>
+          <div id="listaHistoricoProtocolos" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTENDA O BULLYING ==================== -->
+    <section id="entenda">
+      <div class="section-title">
+        <h2>Entenda o bullying</h2>
+        <p>Classificação técnica das agressões para identificação e prevenção.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="zine-card mini-zine">
+          <span class="mini-icon">🗣️</span>
+          <h4>Verbal</h4>
+          <p>Apelidos pejorativos, xingamentos e humilhações públicas.</p>
+        </div>
+        <div class="zine-card mini-zine">
+          <span class="mini-icon">👊</span>
+          <h4>Físico</h4>
+          <p>Empurrões, socos, rasteiras e danos a pertences pessoais.</p>
+        </div>
+        <div class="zine-card mini-zine">
+          <span class="mini-icon">💻</span>
+          <h4>Cyberbullying</h4>
+          <p>Agressões e difamação em redes sociais, chats e jogos online.</p>
+        </div>
+        <div class="zine-card mini-zine">
+          <span class="mini-icon">🚫</span>
+          <h4>Exclusão social</h4>
+          <p>Isolamento intencional, boicote e recusa em incluir colegas.</p>
+        </div>
+      </div>
+
+      <article class="zine-card alert-card">
+        <div class="zine-meta"><span class="tag tag-coral">🔍 Sinais de Alerta</span></div>
+        <h3>O que observar?</h3>
+        <p>Mudanças repentinas de humor, queda brusca no rendimento, receio de frequentar o ambiente escolar e isolamento persistente.</p>
+      </article>
+    </section>
+
+    <!-- ==================== CANAIS DE APOIO ==================== -->
+    <section id="apoio">
+      <div class="section-title">
+        <h2>Onde buscar apoio</h2>
+        <p>Rede especializada de suporte emocional e proteção institucional.</p>
+      </div>
+
+      <div class="support-stack">
+        <div class="zine-card support-box">
+          <div class="support-num tag-mint">188</div>
+          <div>
+            <h4>CVV — Centro de Valorização da Vida</h4>
+            <p>Apoio emocional gratuito e sigiloso 24h por dia.</p>
+          </div>
+        </div>
+        <div class="zine-card support-box">
+          <div class="support-num tag-coral">190</div>
+          <div>
+            <h4>Polícia Militar</h4>
+            <p>Atendimento imediato em situações de risco ou violência física.</p>
+          </div>
+        </div>
+        <div class="zine-card support-box">
+          <div class="support-num tag-sun">🏫</div>
+          <div>
+            <h4>Coordenação & Psicologia Escolar</h4>
+            <p>Agende acolhimento presencial seguro na secretaria.</p>
+          </div>
+        </div>
+        <div class="zine-card support-box">
+          <div class="support-num tag-lavender">⚖️</div>
+          <div>
+            <h4>Conselho Tutelar</h4>
+            <p>Órgão de garantia de direitos de crianças e adolescentes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRIVACIDADE ==================== -->
+    <section id="privacidade">
+      <div class="section-title">
+        <h2>Política de privacidade 2.1</h2>
+        <p>Transparência total sobre contas e armazenamento local.</p>
+      </div>
+
+      <article class="zine-card">
+        <div class="prose">
+          <p><strong>Conta Google & Perfil:</strong> O login com Google é opcional e serve apenas para personalizar seu perfil no Mural de Apoio. Você pode ativar o modo anônimo a qualquer momento.</p>
+          <p><strong>Anonimato nas Denúncias:</strong> Mesmo conectado com o Google, o formulário de denúncias nunca registra seu nome, e-mail ou IP.</p>
+          <p><strong>Armazenamento Local:</strong> Curtidas, mensagens e códigos de protocolo ficam salvos no `localStorage` do seu navegador neste protótipo.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="blog-footer">
+    <p>Projeto Canguru 2.1 — Protótipo Educacional</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
