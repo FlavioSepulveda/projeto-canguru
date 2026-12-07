@@ -1,3 +1,6 @@
+// ==================== CONFIGURAÇÃO DE ENVIO AUTOMÁTICO ====================
+const EMAIL_DESTINO = "flaviosepulvedacontato@gmail.com";
+
 // ==================== PERFIL GOOGLE (SIMULADO) ====================
 let usuarioAtual = JSON.parse(localStorage.getItem("rededobem_user")) || null;
 
@@ -138,7 +141,6 @@ function salvarMuralLocal() {
   localStorage.setItem("rededobem_mural", JSON.stringify(mensagensMural));
 }
 
-// Renderização Recursiva do Mural
 function renderizarMural(lista = mensagensMural, indice = 0, htmlAcumulado = '') {
   let listaProcessada = [...lista];
   if (indice === 0 && filtroAtualMural === 'populares') {
@@ -274,14 +276,16 @@ function atualizarContadorDenuncia() {
   }
 }
 
-// ==================== DENÚNCIA & CONSULTA ====================
-document.getElementById("formDenuncia").addEventListener("submit", function (e) {
+// ==================== DENÚNCIA AUTOMÁTICA & CONSULTA ====================
+document.getElementById("formDenuncia").addEventListener("submit", async function (e) {
   e.preventDefault();
 
   const tipo = document.getElementById("tipo").value;
   const local = document.getElementById("local").value;
   const descricao = document.getElementById("descricao").value.trim();
   const acompanhar = document.getElementById("acompanhar").checked;
+  const btnSubmit = this.querySelector('button[type="submit"]');
+  const resultadoDiv = document.getElementById("resultadoDenuncia");
 
   let valido = true;
   document.getElementById("erroTipo").classList.toggle("visivel", !tipo);
@@ -295,26 +299,68 @@ document.getElementById("formDenuncia").addEventListener("submit", function (e) 
 
   if (!valido) return;
 
+  const textoOriginalBtn = btnSubmit.textContent;
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = "Enviando denúncia...";
+
   const codigo = "GIRASSOL-" + Math.floor(1000 + Math.random() * 9000);
-  if (acompanhar) {
-    salvarProtocoloLocal(codigo, {
-      tipo,
-      local,
-      status: "Recebida — em análise pela equipe pedagógica",
-      etapa: 1
+  const dataHora = new Date().toLocaleString("pt-BR");
+
+  try {
+    const resposta = await fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: `[Projeto Canguru] Nova Denúncia Anônima - ${codigo}`,
+        _template: "table",
+        _captcha: "false",
+        Protocolo: codigo,
+        Data_e_Hora: dataHora,
+        Tipo_de_Bullying: tipo,
+        Local_da_Ocorrencia: local,
+        Relato: descricao
+      })
     });
+
+    if (!resposta.ok) {
+      throw new Error("Erro na resposta do serviço de e-mail.");
+    }
+
+    if (acompanhar) {
+      salvarProtocoloLocal(codigo, {
+        tipo,
+        local,
+        status: "Enviada à equipe pedagógica — aguardando análise",
+        etapa: 1
+      });
+    }
+
+    resultadoDiv.innerHTML = `
+      <div class="resultado-box">
+        <strong>✅ Denúncia enviada automaticamente com anonimato garantido!</strong><br>
+        ${acompanhar ? `Seu código salvo é: <strong>${codigo}</strong>` : "Denúncia enviada sem salvamento local."}
+      </div>
+    `;
+
+    this.reset();
+    document.getElementById("denunciaCharCount").textContent = "Mínimo de 10 caracteres";
+    document.getElementById("denunciaCharCount").style.color = "var(--text-muted)";
+
+  } catch (erro) {
+    console.error("Erro ao enviar denúncia:", erro);
+    resultadoDiv.innerHTML = `
+      <div class="resultado-box" style="background:#fee2e2;border-color:#f87171;color:#991b1b;">
+        <strong>⚠️ Não foi possível enviar a denúncia automaticamente.</strong><br>
+        Verifique sua conexão com a internet e tente novamente.
+      </div>
+    `;
+  } finally {
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = textoOriginalBtn;
   }
-
-  document.getElementById("resultadoDenuncia").innerHTML = `
-    <div class="resultado-box">
-      <strong>✅ Denúncia registrada com anonimato garantido!</strong><br>
-      ${acompanhar ? `Seu código salvo é: <strong>${codigo}</strong>` : "Denúncia enviada sem salvamento local."}
-    </div>
-  `;
-
-  this.reset();
-  document.getElementById("denunciaCharCount").textContent = "Mínimo de 10 caracteres";
-  document.getElementById("denunciaCharCount").style.color = "var(--text-muted)";
 });
 
 function consultarProtocolo(codigoParam = null) {
